@@ -2,16 +2,29 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "Next.js Dev (Turbopack)",
-      "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
-      "port": 3000,
-      "autoPort": true
+      "name": "static-out",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8901", "--directory", "out"],
+      "port": 8901
     },
     {
-      "name": "Next.js Production Preview",
+      "name": "erp-demo",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "ERP/frappe_docker/.devcontainer/docker-compose.yml", "exec", "-T", "frappe", "bash", "-lc", "cd /workspace/development/frappe-bench && bench start"],
+      "port": 8000,
+      "url": "http://demo.localhost:8000"
+    },
+    {
+      "name": "erp-recette",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "ERP/frappe_docker/.devcontainer/docker-compose.yml", "exec", "-T", "frappe", "bash", "-lc", "cd /workspace/development/frappe-bench && bench serve --port 8000"],
+      "port": 8000,
+      "url": "http://recette.localhost:8000"
+    },
+    {
+      "name": "web-dev",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["start"],
+      "runtimeArgs": ["dev", "--port", "3000"],
       "port": 3000
     }
   ]

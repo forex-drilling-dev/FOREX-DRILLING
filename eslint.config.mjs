@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Dépôts ERP séparés (frappe_docker, forex_drilling), pas du code du site.
+    "ERP/**",
+    // Builds compilés (Studio Sanity, worktrees Claude) : ils saturent la mémoire d'ESLint.
+    "dist/**",
+    ".claude/**",
+    // Films three.js rendus hors du site (video/), pas du code Next.
+    "video/**",
   ]),
 ]);
 

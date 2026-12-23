@@ -49,6 +49,13 @@ public/contact.secret.php
 *.tsbuildinfo
 next-env.d.ts
 
+# ERP workspace (frappe_docker + app forex_drilling — repos git séparés)
+/ERP/
+
+# Sauvegardes de base de données : jamais dans ce dépôt
+*.sql
+*.sql.gz
+
 # Local tooling / assets non versionnés
 .claude/worktrees/
 .vscode/
@@ -57,3 +64,12 @@ dist/
 .sanity/
 .playwright-mcp/
 .superpowers/
+
+# Films 3D (video/) : sources versionnables, sorties et médias lourds exclus
+video/*/node_modules/
+video/*/out/
+video/*/stills/
+video/*/sound/
+
+# Python (scripts/rig-3d, video/)
+__pycache__/
