@@ -10,11 +10,13 @@ import {
   SectionLink,
   ImageLightbox,
 } from "@/components/v3";
+import { RigExplorer } from "@/components/v3/RigExplorer";
 
 export const metadata: Metadata = {
-  title: "Fleet & Capabilities",
+  title: "Drilling Fleet & Capabilities",
   description:
-    "Modern, versatile drilling equipment designed to perform reliably in demanding environments, supported by experienced crews and a strong maintenance culture.",
+    "Modern, versatile drill rigs and equipment built to perform reliably in demanding environments, supported by experienced crews and a strong maintenance culture.",
+  alternates: { canonical: "/fleet" },
 };
 
 function FleetHero() {
@@ -220,7 +222,7 @@ function MaintenanceSection() {
         </div>
 
         <Reveal className="flex flex-col gap-8 md:col-span-7 md:order-1">
-          <SectionLabel number="03" label="Maintenance" />
+          <SectionLabel number="04" label="Maintenance" />
           <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-fore)" }}>
             Our equipment is supported by experienced crews, robust logistics,
             and a strong maintenance culture.
@@ -251,6 +253,7 @@ export default function FleetPage() {
       <FleetHero />
       <CapabilitiesSection />
       <RigsSection />
+      <RigExplorer />
       <MaintenanceSection />
       <NextPageStrip />
     </>

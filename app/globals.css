@@ -138,7 +138,8 @@
   body {
     font-family: var(--font-sans);
     font-weight: 400;
-    overflow-x: hidden;
+    /* clip, not hidden: hidden would make body a scroll container and break sticky. */
+    overflow-x: clip;
   }
 
   ::selection {

@@ -1,0 +1,8 @@
+# Modèle 3D de la LX6 (/fleet). Même URL à chaque mise à jour : toujours revalider
+# (304 via ETag). Déjà compressé (Draco, WebP) : rien à compresser par Apache.
+AddType model/gltf-binary .glb
+<IfModule mod_headers.c>
+  <FilesMatch "\.glb$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
