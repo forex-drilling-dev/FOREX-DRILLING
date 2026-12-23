@@ -1,5 +1,6 @@
 export const site = {
   name: "Forex Drilling",
+  legalName: "Forex Drilling Pte. Ltd.",
   tagline: "Specialty drilling services · Asia-Pacific",
   hq: "Singapore",
   operations: ["Papua New Guinea", "Asia-Pacific"],
@@ -14,7 +15,17 @@ export const site = {
     { label: "Contact", href: "/contact" },
   ],
   footer: {
-    address: "Singapore. Operations in Papua New Guinea",
+    // Shorter than on /contact, same places.
+    offices: [
+      {
+        label: "Headquarters",
+        lines: ["1 North Bridge Road, #11-04", "High Street Centre", "Singapore 179094"],
+      },
+      {
+        label: "Subsidiary",
+        lines: ["Level 5, Avara Annex Building", "Brampton Street, Port Moresby", "Papua New Guinea"],
+      },
+    ],
     email: "admin@forexdrilling.com",
   },
 } as const;

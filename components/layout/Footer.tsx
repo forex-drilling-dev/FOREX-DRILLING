@@ -40,11 +40,15 @@ export function Footer() {
           <div className="md:col-span-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logo-white-mark.svg"
+              src="/logo-white-mark.svg?v=2"
               alt="Forex Drilling"
-              width={880}
+              width={901}
               height={200}
               decoding="async"
+              // Footer sits below the fold on every page — lazy also stops
+              // React from auto-emitting a rel=preload for it, which was
+              // competing with above-the-fold assets.
+              loading="lazy"
               className="h-10 w-auto select-none md:h-12"
             />
             <p className="mt-6 max-w-sm font-sans text-sm font-normal leading-relaxed text-on-navy-muted">
@@ -84,8 +88,26 @@ export function Footer() {
             >
               {site.footer.email}
             </a>
+            {site.footer.offices.map(({ label, lines }) => (
+              <address
+                key={label}
+                className="mt-6 font-sans text-sm not-italic leading-relaxed text-on-navy-muted"
+              >
+                <span className="block font-medium text-on-navy">{label}</span>
+                {lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </address>
+            ))}
           </div>
         </div>
+
+        {/* Static export: the year is the one of the last build. */}
+        <p className="relative mt-14 border-t border-white/15 pt-6 font-sans text-sm text-on-navy-muted">
+          &copy; {new Date().getFullYear()} {site.legalName}
+        </p>
       </Container>
     </footer>
   );
