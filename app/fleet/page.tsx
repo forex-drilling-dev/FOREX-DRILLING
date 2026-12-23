@@ -49,11 +49,11 @@ function CapabilitiesSection() {
   return (
     <section className="relative bg-deep py-12 md:py-32">
       <div className="mx-auto max-w-[1500px] px-6 md:px-14">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
           {/* Left column — section label + intro + bullet list. Bullets sit
               in this column (instead of below, full-width) so the white
               space next to the right-hand image card is filled. */}
-          <Reveal className="flex flex-col gap-8 md:col-span-5">
+          <Reveal className="flex flex-col gap-8 lg:col-span-5">
             <div className="flex flex-col gap-5">
               <SectionLabel number="01" label="Key Capabilities" />
               <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
@@ -74,9 +74,9 @@ function CapabilitiesSection() {
             </ul>
           </Reveal>
 
-          {/* Right column — image card. md:pt-6 keeps it visually aligned
+          {/* Right column — image card. lg:pt-6 keeps it visually aligned
               with the left section label baseline. */}
-          <div className="md:col-span-7 md:pt-6">
+          <div className="lg:col-span-7 lg:pt-6">
             <OverlayImageCard
               src="/images/rig-vertical-orange.jpg"
               alt="Dual-head sonic / diamond drill rig with mast deployed"
@@ -200,7 +200,7 @@ function RigsSection() {
 function MaintenanceSection() {
   return (
     <section className="relative overflow-hidden bg-white py-12 md:py-32">
-      <div className="mx-auto grid grid-cols-1 max-w-[1500px] gap-16 px-6 md:grid-cols-12 md:gap-20 md:px-14">
+      <div className="mx-auto grid grid-cols-1 max-w-[1500px] gap-16 px-6 md:grid-cols-12 md:gap-10 md:px-14 lg:gap-20">
         <div className="md:col-span-5 md:order-2">
           <div className="relative">
             <div aria-hidden className="absolute -top-5 -left-5 h-[calc(100%+40px)] w-[calc(100%+40px)] rounded-2xl border border-surface/30" />

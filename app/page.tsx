@@ -80,11 +80,12 @@ function HeroImage() {
 // Hero is FULL-BLEED responsive on lg+. Elements anchor to viewport edges
 // using clamp() and right/left from the section borders directly. The
 // composition stays balanced across 1024px → 2560px viewports.
+// Below 840px tall, the bottom-anchored photos would climb onto the copy.
 function HeroPoster() {
   return (
     <section
       aria-label="Hero"
-      className="home-snap relative hidden h-screen min-h-[780px] w-full overflow-hidden bg-white pt-[var(--spacing-nav)] lg:block"
+      className="home-snap relative hidden h-screen min-h-[840px] w-full overflow-hidden bg-white pt-[var(--spacing-nav)] lg:block"
     >
       {/* Watermarks anchored to VIEWPORT right edge */}
       <BgGreyShape className="top-[120px] right-[-50px]" />
@@ -164,14 +165,14 @@ function HeroPoster() {
 
         {/* Scope strip — verbatim brief categories */}
         <div
-          className="mt-7 border-t border-amber/30 pt-4"
-          style={{ maxWidth: "400px" }}
+          // One line only once it clears the curve of the blob (about 1340px).
+          className="mt-7 w-fit max-w-[400px] border-t border-amber/30 pt-4 min-[1360px]:max-w-full"
         >
           <p
-            className="font-mono uppercase text-on-navy-muted"
+            className="flex flex-wrap gap-y-1 font-mono uppercase text-on-navy-muted"
             // Bumped from 10.5px so the scope strip stays legible on mobile
             // (audit found 10.5px too small under iOS dynamic type at 375px).
-            style={{ fontSize: "11.5px", letterSpacing: "0.22em" }}
+            style={{ fontSize: "11.5px", letterSpacing: "0.18em" }}
           >
             <span className="text-amber">Mining</span>
             <span className="mx-2 opacity-50">·</span>
@@ -227,7 +228,7 @@ function HeroPoster() {
         className="absolute bottom-[80px] z-[5]"
         style={{
           right: "clamp(40px, 5vw, 120px)",
-          width: "clamp(560px, 46vw, 760px)",
+          width: "clamp(440px, 46vw, 760px)",
           height: "clamp(320px, 36vh, 440px)",
         }}
       >

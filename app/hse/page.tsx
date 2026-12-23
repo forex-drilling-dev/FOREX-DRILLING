@@ -78,7 +78,7 @@ function ProtocolsSection() {
 function CommitmentSection() {
   return (
     <section className="relative bg-deep py-12 md:py-32">
-      <div className="mx-auto grid grid-cols-1 max-w-[1500px] gap-12 px-6 md:grid-cols-12 md:gap-16 md:px-14">
+      <div className="mx-auto grid grid-cols-1 max-w-[1500px] gap-12 px-6 md:grid-cols-12 md:gap-10 md:px-14 lg:gap-16">
         <Reveal className="flex flex-col gap-5 md:col-span-5">
           <SectionLabel number="02" label="Commitment" />
         </Reveal>

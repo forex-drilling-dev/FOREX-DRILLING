@@ -119,8 +119,9 @@ export function OperationsMap({ className }: Props) {
             // ALL place / poi / country layers to catch every variant.
             // Continent / ocean / sea labels are still left alone so the
             // surrounding cartography (Indonesia, Papua New Guinea,
-            // Malaysia, etc.) keeps showing.
-            if (/place|poi|city|town|country/i.test(id) && !/continent|ocean|sea/i.test(id)) {
+            // Malaysia, etc.) keeps showing. Coral Sea is the exception:
+            // on phones it lands on the Port Moresby label.
+            if (/place|poi|city|town|country|water_name/i.test(id) && !/continent|ocean|sea/i.test(id)) {
               try {
                 const existing = map.getFilter(id);
                 const notDuplicate = [
@@ -128,7 +129,7 @@ export function OperationsMap({ className }: Props) {
                   [
                     "in",
                     ["coalesce", ["get", "name:latin"], ["get", "name"], ""],
-                    ["literal", ["Singapore", "Port Moresby"]],
+                    ["literal", ["Singapore", "Port Moresby", "Coral Sea"]],
                   ],
                 ] as unknown as maplibregl.FilterSpecification;
 
@@ -172,11 +173,11 @@ export function OperationsMap({ className }: Props) {
       });
 
       // Markers
-      new maplibregl.Marker({ element: makeMarker("SINGAPORE", "HQ · 1.29° N", "below") })
+      new maplibregl.Marker({ element: makeMarker("SINGAPORE", "HQ · 1.29° N") })
         .setLngLat(SINGAPORE)
         .addTo(map);
 
-      new maplibregl.Marker({ element: makeMarker("PORT MORESBY", "OPERATIONS · 9.48° S", "left") })
+      new maplibregl.Marker({ element: makeMarker("PORT MORESBY", "OPERATIONS · 9.48° S") })
         .setLngLat(PORT_MORESBY)
         .addTo(map);
 
@@ -212,11 +213,7 @@ export function OperationsMap({ className }: Props) {
  * template strings injected into the document) so the security hook
  * stays happy and we get type-safe element creation.
  */
-function makeMarker(
-  title: string,
-  sub: string,
-  labelAt: "below" | "left",
-): HTMLElement {
+function makeMarker(title: string, sub: string): HTMLElement {
   const root = document.createElement("div");
   root.style.position = "relative";
   root.style.width = "0";
@@ -259,15 +256,10 @@ function makeMarker(
   label.style.position = "absolute";
   label.style.left = "0";
   label.style.top = "0";
-  if (labelAt === "below") {
-    // Offset further down so it clears any OSM city label that may still
-    // render at the marker position despite our filter.
-    label.style.transform = "translate(-50%, 26px)";
-    label.style.textAlign = "center";
-  } else {
-    label.style.transform = "translate(calc(-100% - 22px), -50%)";
-    label.style.textAlign = "right";
-  }
+  // Offset further down so it clears any OSM city label that may still
+  // render at the marker position despite our filter.
+  label.style.transform = "translate(-50%, 26px)";
+  label.style.textAlign = "center";
   label.style.fontFamily = "ui-monospace, SFMono-Regular, Menlo, monospace";
   label.style.lineHeight = "1.3";
   label.style.whiteSpace = "nowrap";

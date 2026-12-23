@@ -42,7 +42,7 @@ export function Nav() {
           aria-label="Forex Drilling — home"
           // -mx-2 px-2 -my-3 py-3 expands the touch area to 44px+ tall on
           // mobile without changing the visible logo position.
-          className="-mx-2 -my-3 flex min-h-11 items-center px-2 py-3 transition-opacity duration-200 hover:opacity-80"
+          className="-mx-2 -my-3 flex min-h-11 shrink-0 items-center px-2 py-3 transition-opacity duration-200 hover:opacity-80"
         >
           {/* Official brand logo, mark-only variant — icon + FOREX DRILLING
               wordmark, tagline cropped out (it would just repeat the
@@ -50,7 +50,8 @@ export function Nav() {
               session, then settles on the static /logo-mark.svg. */}
           <AnimatedLogoMark className="h-8 w-auto select-none sm:h-9 md:h-11" />
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        {/* The eight links need about 980px next to the logo, 1150px at full spacing. */}
+        <nav aria-label="Primary" className="hidden items-center gap-4 lg:flex xl:gap-8">
           {site.nav.map((item) => {
             const href = item.href as string;
             const active =
@@ -76,7 +77,7 @@ export function Nav() {
           type="button"
           // 44×44 tap target (WCAG 2.5.5). -m-3 cancels the visual padding so
           // the button looks the same to the eye but is touchable everywhere.
-          className="-m-3 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 p-3 md:hidden"
+          className="-m-3 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 p-3 lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -102,8 +103,8 @@ export function Nav() {
       </Container>
 
       {open && (
-        <div className="md:hidden">
-          <Container className="flex flex-col border-t border-border bg-white py-2 shadow-card">
+        <div className="lg:hidden">
+          <Container className="flex max-h-[calc(100dvh-var(--spacing-nav))] flex-col overflow-y-auto border-t border-border bg-white py-2 shadow-card">
             {site.nav.map((item, i) => (
               <Link
                 key={item.href}

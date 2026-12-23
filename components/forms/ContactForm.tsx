@@ -2,7 +2,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { asiaPacificCountries, allCountries } from "@/content/countries";
 
@@ -28,7 +28,7 @@ const schema = z.object({
   name:    z.string().min(2, "Please provide your name"),
   email:   z.string().email("Please provide a valid email"),
   company: z.string().min(2, "Please provide your company"),
-  role:    z.string().min(2, "Please provide your role"),
+  role:    z.string(), // optional, as in contact.php
   country: z.string().min(2, "Please select your country"),
   scope:   z.enum(["mining", "exploration", "civil", "groundwater", "geothermal", "other"]),
   message: z.string().min(20, "Please share a few details (20+ chars)"),
@@ -42,6 +42,24 @@ type Status = "idle" | "submitting" | "success" | "error";
 // a static export on Apache/PHP, so there is no Node runtime — the relay is the
 // PHP script that ships in public/ (contact.php), not a Next.js API route.
 const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "/contact.php";
+
+/** Navy text and a "!" mark, so an error never reads as one more amber label. */
+function FieldError({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <span
+      id={id}
+      role="alert"
+      className="mt-1 flex items-center gap-2 font-sans font-medium text-deep-navy"
+      style={{ fontSize: "13px" }}
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="shrink-0">
+        <circle cx="8" cy="8" r="8" className="fill-amber" />
+        <path d="M8 4v5M8 11.5v.5" strokeWidth="1.8" strokeLinecap="round" className="stroke-deep-navy" />
+      </svg>
+      {children}
+    </span>
+  );
+}
 
 export function ContactForm() {
   const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<FormValues>({
@@ -106,11 +124,10 @@ export function ContactForm() {
   // which breaks the layout when the user taps a field. Editorial 15px
   // size kept on md+ where the auto-zoom doesn't apply.
   const inputCls =
-    "w-full border-b border-deep-navy/20 bg-transparent px-0 py-3.5 font-display text-base text-deep-navy outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-[var(--color-amber-dim)] focus:[box-shadow:0_10px_18px_-12px_color-mix(in_srgb,var(--color-amber)_50%,transparent)] md:text-[15px]";
+    "w-full border-b border-deep-navy/20 bg-transparent px-0 py-3.5 font-display text-base text-deep-navy outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-[var(--color-amber-dim)] focus:[box-shadow:0_10px_18px_-12px_color-mix(in_srgb,var(--color-amber)_50%,transparent)] aria-invalid:border-[var(--color-amber-dim)] aria-invalid:shadow-[inset_0_-1px_0_var(--color-amber-dim)] md:text-[15px]";
   // amber-dim (#B58800) — passes WCAG AA on the white form bg.
   const labelCls =
     "font-display font-bold uppercase text-[var(--color-amber-dim)]";
-  const errCls = "mt-1 font-sans font-medium text-[var(--color-amber-dim)]";
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-8" noValidate>
@@ -139,9 +156,7 @@ export function ContactForm() {
             aria-describedby={errors.name ? "name-error" : undefined}
           />
           {errors.name && (
-            <span id="name-error" role="alert" className={errCls} style={{ fontSize: "12px" }}>
-              {errors.name.message}
-            </span>
+            <FieldError id="name-error">{errors.name.message}</FieldError>
           )}
         </label>
 
@@ -160,9 +175,7 @@ export function ContactForm() {
             aria-describedby={errors.email ? "email-error" : undefined}
           />
           {errors.email && (
-            <span id="email-error" role="alert" className={errCls} style={{ fontSize: "12px" }}>
-              {errors.email.message}
-            </span>
+            <FieldError id="email-error">{errors.email.message}</FieldError>
           )}
         </label>
 
@@ -180,9 +193,7 @@ export function ContactForm() {
             aria-describedby={errors.company ? "company-error" : undefined}
           />
           {errors.company && (
-            <span id="company-error" role="alert" className={errCls} style={{ fontSize: "12px" }}>
-              {errors.company.message}
-            </span>
+            <FieldError id="company-error">{errors.company.message}</FieldError>
           )}
         </label>
 
@@ -196,14 +207,7 @@ export function ContactForm() {
             autoComplete="organization-title"
             className={inputCls}
             placeholder="Your position"
-            aria-invalid={errors.role ? "true" : "false"}
-            aria-describedby={errors.role ? "role-error" : undefined}
           />
-          {errors.role && (
-            <span id="role-error" role="alert" className={errCls} style={{ fontSize: "12px" }}>
-              {errors.role.message}
-            </span>
-          )}
         </label>
 
         <label className="flex flex-col gap-2 md:col-span-2">
@@ -295,9 +299,7 @@ export function ContactForm() {
             )}
           </div>
           {errors.country && (
-            <span id="country-error" role="alert" className={errCls} style={{ fontSize: "12px" }}>
-              {errors.country.message}
-            </span>
+            <FieldError id="country-error">{errors.country.message}</FieldError>
           )}
         </label>
       </div>
@@ -306,18 +308,26 @@ export function ContactForm() {
         <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
           Scope of Work
         </span>
-        <select
-          {...register("scope")}
-          className={cn(inputCls, "cursor-pointer appearance-none")}
-         
-        >
-          <option value="mining">Mining</option>
-          <option value="exploration">Exploration</option>
-          <option value="civil">Civil</option>
-          <option value="groundwater">Groundwater</option>
-          <option value="geothermal">Geothermal</option>
-          <option value="other">Other</option>
-        </select>
+        <span className="relative block">
+          <select
+            {...register("scope")}
+            className={cn(inputCls, "cursor-pointer appearance-none pr-8")}
+          >
+            <option value="mining">Mining</option>
+            <option value="exploration">Exploration</option>
+            <option value="civil">Civil</option>
+            <option value="groundwater">Groundwater</option>
+            <option value="geothermal">Geothermal</option>
+            <option value="other">Other</option>
+          </select>
+          <svg
+            width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+            strokeLinecap="round" strokeLinejoin="round" aria-hidden
+            className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-deep-navy"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </span>
       </label>
 
       <label className="flex flex-col gap-2">
@@ -334,9 +344,7 @@ export function ContactForm() {
           aria-describedby={errors.message ? "message-error" : undefined}
         />
         {errors.message && (
-          <span id="message-error" role="alert" className={errCls} style={{ fontSize: "12px" }}>
-            {errors.message.message}
-          </span>
+          <FieldError id="message-error">{errors.message.message}</FieldError>
         )}
       </label>
 
@@ -359,13 +367,7 @@ export function ContactForm() {
           </svg>
         </button>
         {status === "error" && (
-          <span
-            role="alert"
-            className="font-display font-bold uppercase"
-            style={{ fontSize: "11px", letterSpacing: "0.18em", color: "var(--color-amber-dim)" }}
-          >
-            Something went wrong. Please try again.
-          </span>
+          <FieldError>Something went wrong. Please try again.</FieldError>
         )}
       </div>
     </form>

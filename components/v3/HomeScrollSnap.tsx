@@ -8,6 +8,9 @@ import { useEffect } from "react";
  * the next section ("cran"). After the last snap section the listener
  * stays out of the way so the CTA + footer scroll naturally.
  *
+ * Off when a snap section is taller than the window: jumping to the next one
+ * would skip the bottom of the current one.
+ *
  * Honors prefers-reduced-motion: when set, the listener is not installed.
  *
  * Trackpad inertia handling: while a snap is animating AND for an
@@ -44,6 +47,7 @@ export function HomeScrollSnap() {
       const targets: number[] = [];
       for (const s of sections) {
         if (s.offsetParent === null) continue;
+        if (s.offsetHeight > window.innerHeight + 1) return [];
         targets.push(Math.round(s.getBoundingClientRect().top + window.scrollY));
       }
       return targets;
