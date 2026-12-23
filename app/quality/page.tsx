@@ -11,7 +11,8 @@ import {
 export const metadata: Metadata = {
   title: "Quality & Performance",
   description:
-    "Structured quality systems, accurate data, and continuous improvement embedded across every program.",
+    "Structured quality systems, accurate drillhole data, and continuous improvement embedded across every drilling program.",
+  alternates: { canonical: "/quality" },
 };
 
 const qmItems = [

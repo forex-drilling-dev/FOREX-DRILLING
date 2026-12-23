@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/ContactForm";
+// Deliberately NOT from the barrel, and behind ssr:false — see
+// OperationsMapClient for why (1 MB maplibre chunk containment).
+import { OperationsMapClient } from "@/components/v3/OperationsMapClient";
 import {
   YellowBadge,
   SectionHeading,
   BgGreyShape,
   Reveal,
-  OperationsMap,
   SectionLink,
 } from "@/components/v3";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Discuss your drilling program with the Forex Drilling team. Based in Singapore, operating across the Asia-Pacific region.",
+    "Discuss your drilling program with the Forex Drilling team. Offices in Singapore and Port Moresby, Papua New Guinea — operating across the Asia-Pacific.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -99,7 +102,7 @@ export default function ContactPage() {
             >
               Where we operate
             </p>
-            <OperationsMap />
+            <OperationsMapClient />
           </div>
         </Reveal>
 

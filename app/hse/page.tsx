@@ -12,7 +12,8 @@ import {
 export const metadata: Metadata = {
   title: "HSE — Health, Safety & Environment",
   description:
-    "Safety is at the core of our operations. Structured systems, certified personnel, and continuous improvement.",
+    "Safety is at the core of our drilling operations. Structured HSE systems, certified personnel, and continuous improvement.",
+  alternates: { canonical: "/hse" },
 };
 
 const protocols = [

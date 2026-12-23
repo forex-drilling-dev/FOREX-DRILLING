@@ -11,18 +11,21 @@ const SITE_URL = "https://forexdrilling.com";
 export const metadata: Metadata = {
   title: {
     default:
-      "Forex Drilling — Specialty Drilling Contractor | Singapore & Asia-Pacific",
+      "Forex Drilling — Specialty Drilling Contractor | Singapore & Papua New Guinea",
     template: "%s — Forex Drilling",
   },
   description:
     "Specialty drilling services for mining, exploration, civil, groundwater, and geothermal programs across the Asia-Pacific. Headquartered in Singapore, operating in Papua New Guinea.",
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: "/" },
+  // NO site-wide canonical here: `alternates` set in a layout is inherited by
+  // every page that doesn't override it, which made /about, /services, etc.
+  // all declare "/" as their canonical (= "I am a duplicate of the homepage").
+  // Each page now declares its own canonical in its metadata export.
   openGraph: {
     type: "website",
     siteName: "Forex Drilling",
     title:
-      "Forex Drilling — Specialty Drilling Contractor | Singapore & Asia-Pacific",
+      "Forex Drilling — Specialty Drilling Contractor | Singapore & Papua New Guinea",
     description:
       "Specialty drilling services for mining, exploration, civil, groundwater, and geothermal programs across the Asia-Pacific.",
     locale: "en_SG",

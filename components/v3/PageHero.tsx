@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { blurPlaceholder, optimizedSrc } from "@/lib/images";
 import { NavyBlob } from "./NavyBlob";
 import { YellowBadge } from "./YellowBadge";
@@ -35,8 +34,41 @@ type Props = {
  */
 export function PageHero({ badge, line1, line2, body, photo }: Props) {
   const headingText = line2 ? `${line1} ${line2}` : line1;
+  // Both hero visuals share the 960w "-sm" file: the banner renders ≤1023 CSS
+  // px wide and the circle at 320px, so the 1920w original was pure waste
+  // (and downloaded twice — once per breakpoint variant, one always hidden).
+  const smWebp = optimizedSrc(photo.src, "sm");
+  const smAvif = smWebp.startsWith("/images/optimized/")
+    ? smWebp.replace(/\.webp$/, ".avif")
+    : null;
+  const blur = blurPlaceholder(photo.src);
   return (
     <section className="relative w-full overflow-hidden">
+      {/* Preload the LCP photo at high priority (React hoists these into
+          <head>). `media` picks one variant per viewport; `type` gates the
+          AVIF preload to browsers that support it. */}
+      {smAvif ? (
+        <>
+          <link
+            rel="preload"
+            as="image"
+            type="image/avif"
+            href={smAvif}
+            media="(max-width: 1023px)"
+            fetchPriority="high"
+          />
+          <link
+            rel="preload"
+            as="image"
+            href={smWebp}
+            media="(min-width: 1024px)"
+            fetchPriority="high"
+          />
+        </>
+      ) : (
+        <link rel="preload" as="image" href={smWebp} fetchPriority="high" />
+      )}
+
       {/* Single canonical <h1>. The visual variants both use aria-hidden
           so the static DOM exposes exactly one heading per page. */}
       <h1 className="sr-only">{headingText}</h1>
@@ -46,16 +78,39 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
         {/* Banner photo — full width, 16:10. Replaces the 260px circle,
             which was too dense visually for small screens. */}
         <div className="relative aspect-[16/10] w-full overflow-hidden">
-          <Image
-            src={optimizedSrc(photo.src)}
-            alt={photo.alt}
-            fill
-            sizes="100vw"
-            className="parallax-img object-cover"
-            priority
-            placeholder="blur"
-            blurDataURL={blurPlaceholder(photo.src)}
-          />
+          {/* Hand-rolled <picture> — the static export can't emit srcsets
+              (see HeroImage in app/page.tsx). AVIF only below lg: at lg+
+              this banner is display:none and its <img> fallback resolves to
+              the same -sm.webp the desktop circle uses, so the two slots
+              share ONE download per viewport instead of two. */}
+          <picture>
+            {smAvif && (
+              <source
+                media="(max-width: 1023px)"
+                type="image/avif"
+                srcSet={smAvif}
+              />
+            )}
+            <img
+              src={smWebp}
+              alt={photo.alt}
+              fetchPriority="high"
+              decoding="async"
+              className="parallax-img absolute inset-0 h-full w-full object-cover"
+              // Inline blur preview until the real pixels arrive — same data
+              // URL next/image used, so there is no white flash.
+              style={
+                blur
+                  ? {
+                      backgroundImage: `url("${blur}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "50% 50%",
+                      backgroundRepeat: "no-repeat",
+                    }
+                  : undefined
+              }
+            />
+          </picture>
           {/* Soft navy fade at the bottom so the badge sits cleanly on it. */}
           <div
             aria-hidden
@@ -155,12 +210,16 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
           // the circle collapses to 0 (364 = size 320 + 2×22 ring offset).
           style={{ right: "clamp(60px, 7vw, 200px)", width: "364px" }}
         >
+          {/* No `priority`: on phones this circle is display:none and its
+              eager preload still downloaded, competing with the banner (the
+              real LCP). Lazy skips it entirely there; on desktop the hidden
+              banner has already fetched the same -sm.webp, so the circle is
+              a cache hit the moment it lays out. */}
           <CircleImageRing
             src={photo.src}
             alt={photo.alt}
             size={320}
             ringOffset={22}
-            priority
           />
         </div>
       </div>

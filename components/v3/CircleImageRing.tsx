@@ -50,7 +50,10 @@ export function CircleImageRing({
         className="absolute overflow-hidden rounded-full border-8 border-white shadow-card"
       >
         <Image
-          src={optimizedSrc(src)}
+          // The circle never renders above ~480 CSS px, so the 960w "-sm"
+          // variant covers 2× retina; the 1920w hero file was 3× the bytes
+          // for identical output.
+          src={optimizedSrc(src, "sm")}
           alt={alt}
           fill
           priority={priority}

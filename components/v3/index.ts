@@ -15,7 +15,10 @@ export { DrillBitPin }      from "./DrillBitPin";
 // Imagery
 export { CircleImageRing }  from "./CircleImageRing";
 export { OverlayImageCard } from "./OverlayImageCard";
-export { OperationsMap }    from "./OperationsMap";
+// OperationsMap is intentionally NOT re-exported: maplibre-gl weighs ~1 MB
+// of JS + 70 KB of CSS, and a barrel export pulled it into the shared chunk
+// that every page downloads. Use OperationsMapClient (ssr:false wrapper),
+// imported directly from "./OperationsMapClient" — see that file for why.
 
 // Editorial typography
 export { IndexNumber }      from "./IndexNumber";

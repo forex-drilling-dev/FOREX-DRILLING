@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { blurPlaceholder, optimizedSrc } from "@/lib/images";
+import type { Metadata } from "next";
+import { blurPlaceholder } from "@/lib/images";
 import {
   NavyBlob,
   YellowBadge,
@@ -13,6 +13,12 @@ import {
   SectionLink,
 } from "@/components/v3";
 
+// Canonical is per-page (the root layout deliberately sets none — an
+// inherited canonical marked every page as a duplicate of "/").
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 // ─────────────────────────────────────────────────────────────────────────────
 // HERO — editorial poster composition (1200×850 fixed canvas on lg+).
 // Mobile/tablet: separate stacked layout. Drill bit pins are positioned so
@@ -20,6 +26,56 @@ import {
 // portion of the card. DotsTrio removed (it was a palette indicator on the
 // agency mockup, not a real site element).
 // ─────────────────────────────────────────────────────────────────────────────
+
+// ── Hero image (LCP element) ─────────────────────────────────────────────────
+// Hand-rolled <picture> instead of next/image: the static export runs with
+// `images.unoptimized`, so next/image can't emit a srcset and every viewport
+// was shipped the 217 KB 1920w WebP. This serves the 960w file under lg and
+// prefers AVIF, with fetchpriority=high so the browser fetches it ahead of
+// below-fold assets. HeroPoster (lg+) and HeroStack (<lg) both render it —
+// the media queries resolve to the SAME url on any given viewport, so the
+// display:none copy never triggers a second download.
+const HERO_SRC = "/images/hero-night-site.jpg";
+const HERO_ALT = "Multi-rig night drilling operation in Papua New Guinea";
+const HERO_FILES = {
+  desktopAvif: "/images/optimized/hero-night-site.avif",
+  desktopWebp: "/images/optimized/hero-night-site.webp",
+  mobileAvif: "/images/optimized/hero-night-site-sm.avif",
+  mobileWebp: "/images/optimized/hero-night-site-sm.webp",
+};
+// HeroPoster/HeroStack swap at lg (1024px) — keep these in sync with that.
+const HERO_DESKTOP_MQ = "(min-width: 1024px)";
+const HERO_MOBILE_MQ = "(max-width: 1023px)";
+
+function HeroImage() {
+  const blur = blurPlaceholder(HERO_SRC);
+  return (
+    <picture>
+      <source media={HERO_DESKTOP_MQ} type="image/avif" srcSet={HERO_FILES.desktopAvif} />
+      <source media={HERO_DESKTOP_MQ} srcSet={HERO_FILES.desktopWebp} />
+      <source type="image/avif" srcSet={HERO_FILES.mobileAvif} />
+      <img
+        src={HERO_FILES.mobileWebp}
+        alt={HERO_ALT}
+        fetchPriority="high"
+        decoding="async"
+        className="parallax-img absolute inset-0 h-full w-full object-cover"
+        // Inline blur preview shown until the real pixels arrive — same
+        // data URL next/image used, kept so there is no white flash.
+        style={
+          blur
+            ? {
+                backgroundImage: `url("${blur}")`,
+                backgroundSize: "cover",
+                backgroundPosition: "50% 50%",
+                backgroundRepeat: "no-repeat",
+              }
+            : undefined
+        }
+      />
+    </picture>
+  );
+}
 
 // Hero is FULL-BLEED responsive on lg+. Elements anchor to viewport edges
 // using clamp() and right/left from the section borders directly. The
@@ -191,16 +247,7 @@ function HeroPoster() {
           className="relative h-full w-full overflow-hidden rounded-xl z-[2]"
           style={{ boxShadow: "var(--shadow-image)" }}
         >
-          <Image
-            src={optimizedSrc("/images/hero-night-site.jpg")}
-            alt="Multi-rig night drilling operation in Papua New Guinea"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="parallax-img object-cover"
-            priority
-            placeholder="blur"
-            blurDataURL={blurPlaceholder("/images/hero-night-site.jpg")}
-          />
+          <HeroImage />
         </div>
       </div>
 
@@ -215,12 +262,14 @@ function HeroPoster() {
         // (296 = size 260 + 2×18 ring offset).
         style={{ left: "clamp(60px, 7vw, 160px)", width: "296px" }}
       >
+        {/* No `priority`: this photo sits at the bottom of the hero — its
+            eager preload competed with the LCP hero image for bandwidth
+            (it even downloaded on phones, where the poster is display:none). */}
         <CircleImageRing
           src="/images/rig-vertical-operator.jpg"
           alt="Forex Drilling rig operator working a vertical drill"
           size={260}
           ringOffset={18}
-          priority
         />
       </div>
     </section>
@@ -238,16 +287,7 @@ function HeroStack() {
           desktop card-on-card composition and add visual clutter at small
           sizes). */}
       <div className="relative aspect-[16/10] w-full overflow-hidden">
-        <Image
-          src={optimizedSrc("/images/hero-night-site.jpg")}
-          alt="Multi-rig night drilling operation in Papua New Guinea"
-          fill
-          sizes="100vw"
-          className="parallax-img object-cover"
-          priority
-          placeholder="blur"
-          blurDataURL={blurPlaceholder("/images/hero-night-site.jpg")}
-        />
+        <HeroImage />
         {/* Soft navy fade so the eyebrow tag below reads cleanly. */}
         <div
           aria-hidden
@@ -324,6 +364,26 @@ function TaglineStrip() {
 export default function HomePage() {
   return (
     <>
+      {/* Preload the LCP hero image at high priority (React hoists these
+          <link>s into <head>). `media` ensures only one variant downloads;
+          `type` gates the AVIF preload to browsers that support it — the
+          rare others simply fetch the WebP fallback at parse time. */}
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        href={HERO_FILES.mobileAvif}
+        media={HERO_MOBILE_MQ}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        href={HERO_FILES.desktopAvif}
+        media={HERO_DESKTOP_MQ}
+        fetchPriority="high"
+      />
       <HomeScrollSnap />
       {/* Single canonical h1 — visual hero blobs (HeroPoster + HeroStack) use
           aria-hidden divs so the static DOM has exactly one <h1>. */}

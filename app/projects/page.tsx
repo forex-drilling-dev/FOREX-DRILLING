@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   // Hold the placeholder out of the index until real client case studies
   // are published.
   robots: { index: false, follow: true },
+  alternates: { canonical: "/projects" },
 };
 
 const deliveryFocus = [

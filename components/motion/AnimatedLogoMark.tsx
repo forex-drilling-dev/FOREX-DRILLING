@@ -17,8 +17,9 @@ const EC = 134.07;
 // Kick origin for the triangle burst.
 const CX = 120.92;
 const CY = 121.9;
-// viewBox center — matches logo-mark.svg's "35 35 880 200" box.
-const VBX = 475;
+// viewBox center — matches logo-mark.svg's "35 35 901 200" box (wide enough
+// that the final G of DRILLING, right edge x≈920.9, isn't clipped).
+const VBX = 485.5;
 const VBY = 135;
 const DURATION = 3;
 
@@ -201,9 +202,9 @@ export function AnimatedLogoMark({ className }: AnimatedLogoMarkProps) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src="/logo-mark.svg"
+        src="/logo-mark.svg?v=2"
         alt="Forex Drilling"
-        width={880}
+        width={901}
         height={200}
         decoding="async"
         className={className}
@@ -216,8 +217,8 @@ export function AnimatedLogoMark({ className }: AnimatedLogoMarkProps) {
   // the first requestAnimationFrame tick.
   return (
     <svg
-      viewBox="35 35 880 200"
-      width={880}
+      viewBox="35 35 901 200"
+      width={901}
       height={200}
       role="img"
       aria-label="Forex Drilling"

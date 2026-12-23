@@ -10,9 +10,10 @@ import {
 } from "@/components/v3";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Drilling & Instrumentation Services",
   description:
-    "A comprehensive range of drilling and associated services: drilling, instrumentation, downhole, and data acquisition.",
+    "Diamond, sonic, RC and directional drilling, geotechnical instrumentation (VWP, inclinometers), downhole services and data acquisition across the Asia-Pacific.",
+  alternates: { canonical: "/services" },
 };
 
 function ServicesHero() {
