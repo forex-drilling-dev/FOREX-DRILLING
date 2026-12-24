@@ -30,8 +30,8 @@ const PILLARS = [
 ] as const;
 
 export const metadata: Metadata = {
-  // `absolute` skips the "%s — Forex Drilling" template (double brand suffix).
-  title: { absolute: "About Forex Drilling — Specialty Drilling Contractor" },
+  // `absolute` skips the "%s | Forex Drilling" template (double brand suffix).
+  title: { absolute: "About Forex Drilling: Specialty Drilling Contractor" },
   description:
     "Forex Drilling is a specialist drilling contractor supporting mining, exploration, civil, groundwater, and geothermal programs across the Asia-Pacific region. Headquartered in Singapore, operating in Papua New Guinea.",
   alternates: { canonical: "/about" },

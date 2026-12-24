@@ -11,8 +11,8 @@ const SITE_URL = "https://forexdrilling.com";
 export const metadata: Metadata = {
   title: {
     default:
-      "Forex Drilling — Specialty Drilling Contractor | Singapore & Papua New Guinea",
-    template: "%s — Forex Drilling",
+      "Forex Drilling: Specialty Drilling Contractor | Singapore & Papua New Guinea",
+    template: "%s | Forex Drilling",
   },
   description:
     "Specialty drilling services for mining, exploration, civil, groundwater, and geothermal programs across the Asia-Pacific. Headquartered in Singapore, operating in Papua New Guinea.",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Forex Drilling",
     title:
-      "Forex Drilling — Specialty Drilling Contractor | Singapore & Papua New Guinea",
+      "Forex Drilling: Specialty Drilling Contractor | Singapore & Papua New Guinea",
     description:
       "Specialty drilling services for mining, exploration, civil, groundwater, and geothermal programs across the Asia-Pacific.",
     locale: "en_SG",

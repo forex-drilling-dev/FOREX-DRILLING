@@ -10,7 +10,7 @@ import {
 } from "@/components/v3";
 
 export const metadata: Metadata = {
-  title: "HSE — Health, Safety & Environment",
+  title: "HSE: Health, Safety & Environment",
   description:
     "Safety is at the core of our drilling operations. Structured HSE systems, certified personnel, and continuous improvement.",
   alternates: { canonical: "/hse" },
