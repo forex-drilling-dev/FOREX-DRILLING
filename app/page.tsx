@@ -35,6 +35,8 @@ export const metadata: Metadata = {
 // below-fold assets. HeroPoster (lg+) and HeroStack (<lg) both render it —
 // the media queries resolve to the SAME url on any given viewport, so the
 // display:none copy never triggers a second download.
+// No <link rel="preload">: the menu prefetches this page from every other one
+// and would download the photo there too.
 const HERO_SRC = "/images/hero-night-site.jpg";
 const HERO_ALT = "Multi-rig night drilling operation in Papua New Guinea";
 const HERO_FILES = {
@@ -43,9 +45,8 @@ const HERO_FILES = {
   mobileAvif: "/images/optimized/hero-night-site-sm.avif",
   mobileWebp: "/images/optimized/hero-night-site-sm.webp",
 };
-// HeroPoster/HeroStack swap at lg (1024px) — keep these in sync with that.
+// HeroPoster/HeroStack swap at lg (1024px) — keep this in sync with that.
 const HERO_DESKTOP_MQ = "(min-width: 1024px)";
-const HERO_MOBILE_MQ = "(max-width: 1023px)";
 
 function HeroImage() {
   const blur = blurPlaceholder(HERO_SRC);
@@ -364,26 +365,6 @@ function TaglineStrip() {
 export default function HomePage() {
   return (
     <>
-      {/* Preload the LCP hero image at high priority (React hoists these
-          <link>s into <head>). `media` ensures only one variant downloads;
-          `type` gates the AVIF preload to browsers that support it — the
-          rare others simply fetch the WebP fallback at parse time. */}
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        href={HERO_FILES.mobileAvif}
-        media={HERO_MOBILE_MQ}
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        href={HERO_FILES.desktopAvif}
-        media={HERO_DESKTOP_MQ}
-        fetchPriority="high"
-      />
       <HomeScrollSnap />
       {/* Single canonical h1 — visual hero blobs (HeroPoster + HeroStack) use
           aria-hidden divs so the static DOM has exactly one <h1>. */}

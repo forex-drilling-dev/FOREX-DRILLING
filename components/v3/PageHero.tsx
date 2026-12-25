@@ -44,31 +44,6 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
   const blur = blurPlaceholder(photo.src);
   return (
     <section className="relative w-full overflow-hidden">
-      {/* Preload the LCP photo at high priority (React hoists these into
-          <head>). `media` picks one variant per viewport; `type` gates the
-          AVIF preload to browsers that support it. */}
-      {smAvif ? (
-        <>
-          <link
-            rel="preload"
-            as="image"
-            type="image/avif"
-            href={smAvif}
-            media="(max-width: 1023px)"
-            fetchPriority="high"
-          />
-          <link
-            rel="preload"
-            as="image"
-            href={smWebp}
-            media="(min-width: 1024px)"
-            fetchPriority="high"
-          />
-        </>
-      ) : (
-        <link rel="preload" as="image" href={smWebp} fetchPriority="high" />
-      )}
-
       {/* Single canonical <h1>. The visual variants both use aria-hidden
           so the static DOM exposes exactly one heading per page. */}
       <h1 className="sr-only">{headingText}</h1>
@@ -79,7 +54,9 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
             which was too dense visually for small screens. */}
         <div className="relative aspect-[16/10] w-full overflow-hidden">
           {/* Hand-rolled <picture> — the static export can't emit srcsets
-              (see HeroImage in app/page.tsx). AVIF only below lg: at lg+
+              (see HeroImage in app/page.tsx). No <link rel="preload">: Next
+              prefetches every page of the menu, and the browser would then
+              download all their photos on each visit. AVIF only below lg: at lg+
               this banner is display:none and its <img> fallback resolves to
               the same -sm.webp the desktop circle uses, so the two slots
               share ONE download per viewport instead of two. */}
