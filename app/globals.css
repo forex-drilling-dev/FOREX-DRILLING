@@ -33,19 +33,29 @@
   /* IBM Plex Mono — technical labels only */
   --font-mono:    var(--font-mono-family), ui-monospace, monospace;
 
-  /* ─── Type scale — Montserrat heavyweights ─────────────────────── */
-  --text-display-xl: clamp(48px, 6.5vw, 96px);
-  --text-display-xl--line-height: 1.05;
-  --text-display-xl--letter-spacing: 0.005em;
+  /* Type scale. A page title is always larger than a section title, itself
+     larger than a sub-title, at every width. */
+  /* Homepage tagline */
+  --text-display-xl: clamp(40px, 8vw, 88px);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.01em;
 
-  --text-display-lg: clamp(36px, 4.5vw, 64px);
-  --text-display-lg--line-height: 1.1;
+  /* Page title (h1). 6.7vw keeps "Driven by Delivery." on one line from 320px. */
+  --text-display-lg: clamp(20px, min(6.7vw, 16px + 2.5vw), 52px);
+  --text-display-lg--line-height: 1.05;
 
-  --text-display-md: clamp(26px, 3vw, 40px);
-  --text-display-md--line-height: 1.15;
+  /* Section title (h2) */
+  --text-display-md: clamp(19px, 15px + 1.6vw, 38px);
+  --text-display-md--line-height: 1.08;
 
-  --text-display-sm: clamp(20px, 2.2vw, 28px);
-  --text-display-sm--line-height: 1.2;
+  /* Sub-title (h3): rigs, pillars, modal */
+  --text-display-sm: clamp(17px, 15.5px + 0.55vw, 23px);
+  --text-display-sm--line-height: 1.15;
+
+  /* Uppercase labels: form fields, data captions */
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
 
   /* Big numbered indices — the "17 / 002" pattern */
   --text-index-xl: clamp(56px, 6vw, 88px);
@@ -79,7 +89,7 @@
 
   /* ─── Layout ──────────────────────────────────────────────────── */
   --spacing-nav:   80px;
-  --container-max: 1280px;
+  --container-max: 1500px;
 
   /* ─── Animations ──────────────────────────────────────────────── */
   --animate-marquee: marquee 40s linear infinite;
@@ -118,8 +128,16 @@
 /* ─── Base ───────────────────────────────────────────────────── */
 @layer base {
   :root {
-    --gutter: clamp(20px, 4vw, 56px);
+    /* Page margins: same numbers as the sections' max-w-[1500px] px-6 md:px-14. */
+    --gutter: 24px;
+    /* Left and right edge of the content, for the absolutely placed heroes.
+       The percentage resolves against the element that uses it. */
+    --edge: max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
     color-scheme: light;
+  }
+
+  @media (width >= 48rem) {
+    :root { --gutter: 56px; }
   }
 
   * {
@@ -218,6 +236,10 @@
   .group:hover .draw-underline,
   .draw-underline-active {
     background-size: 100% 2px;
+  }
+  /* Marks the current page: brand amber is under the 3:1 a state needs on white. */
+  .draw-underline-active {
+    background-image: linear-gradient(var(--color-amber-dim), var(--color-amber-dim));
   }
   .draw-underline-base {
     box-shadow: inset 0 -2px 0 0 color-mix(in srgb, var(--color-amber) 35%, transparent);

@@ -54,7 +54,7 @@ export function ServiceItemsList({ items }: Props) {
                   width="14" height="14" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
                   aria-hidden
-                  className="shrink-0 text-amber opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  className="shrink-0 text-deep-navy opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -152,15 +152,13 @@ function ServiceModal({ service, onClose }: { service: Service; onClose: () => v
         <div className="border-b-2 border-amber pb-4">
           <h3
             id="service-modal-title"
-            className="font-display font-black uppercase text-deep-navy"
-            style={{ fontSize: "clamp(22px, 5vw, 30px)", letterSpacing: "-0.005em", lineHeight: "1.1" }}
+            className="pr-10 font-display text-display-sm font-bold uppercase text-deep-navy"
           >
             {service.title}
           </h3>
         </div>
-        {/* Lead summary framed like the Krux / MWD blocks (amber side bar) */}
         <p
-          className="mt-5 border-l-4 border-[var(--color-amber-dim)] pl-4 font-sans font-medium text-deep-navy"
+          className="mt-5 font-sans font-medium text-deep-navy"
           style={{ fontSize: "15px", lineHeight: "1.6" }}
         >
           {service.summary}

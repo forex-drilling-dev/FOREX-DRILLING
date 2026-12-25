@@ -8,17 +8,17 @@ type Props = {
 };
 
 /**
- * Editorial grid of protocol badges — each is a code + label cell.
+ * Grid of protocols: each cell is a code and its label under a hairline.
  * Used for HSE protocols (SOP / JSEA / PTW / Take 5 / TBX / PPE).
  *
- * Layout: 3-up tablet, 6-up desktop. Each badge has a thin navy border
- * and the code in heavy display weight, label in muted.
+ * Layout: 2-up phone, 3-up tablet, 6-up desktop. No side padding, so the
+ * first column stays on the page's left edge.
  */
 export function ProtocolGrid({ items, className }: Props) {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-px bg-border",
+        "grid grid-cols-2 gap-x-6 gap-y-8",
         "sm:grid-cols-3 lg:grid-cols-6",
         className,
       )}
@@ -26,21 +26,15 @@ export function ProtocolGrid({ items, className }: Props) {
       {items.map((p) => (
         <div
           key={p.code}
-          className="flex flex-col gap-2 bg-white p-6 transition-colors duration-200 hover:bg-deep"
+          className="flex flex-col gap-2 border-t border-border pt-5"
         >
           <p
-            className="font-display font-black text-amber"
-            style={{ fontSize: "26px", lineHeight: "1", letterSpacing: "0.02em" }}
+            className="font-display text-display-sm font-bold text-deep-navy"
           >
             {p.code}
           </p>
           <p
-            className="font-display font-medium uppercase text-[12px] sm:text-[11px]"
-            style={{
-              letterSpacing: "0.12em",
-              lineHeight: "1.4",
-              color: "var(--color-muted)",
-            }}
+            className="font-display text-label uppercase text-muted"
           >
             {p.label}
           </p>

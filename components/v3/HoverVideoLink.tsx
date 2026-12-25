@@ -109,7 +109,7 @@ export function HoverVideoLink({ videoId, videoTitle, children }: Props) {
           focusInRef.current = true;
           setOpen(true);
         }}
-        className="inline cursor-pointer border-0 bg-transparent p-0 text-left font-medium text-deep-navy underline decoration-amber decoration-2 underline-offset-4 transition-colors hover:text-[var(--color-amber-dim)]"
+        className="inline cursor-pointer border-0 bg-transparent p-0 text-left font-medium text-deep-navy underline decoration-amber decoration-2 underline-offset-4 transition-colors hover:decoration-deep-navy"
         style={{ font: "inherit", fontWeight: 500 }}
       >
         {children}
@@ -127,8 +127,7 @@ export function HoverVideoLink({ videoId, videoTitle, children }: Props) {
         >
           <span className="mb-1.5 flex items-center justify-between gap-2 px-1.5 pt-1">
             <span
-              className="font-mono uppercase text-[var(--color-amber-dim)]"
-              style={{ fontSize: "10px", letterSpacing: "0.18em" }}
+              className="font-mono text-mono-xs uppercase text-muted"
             >
               {videoTitle}
             </span>

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { blurPlaceholder, optimizedSrc } from "@/lib/images";
 import {
   PageHero,
-  SectionLabel,
+  SectionHeading,
   OverlayImageCard,
   DrillBitPin,
   Reveal,
@@ -50,16 +50,11 @@ function CapabilitiesSection() {
     <section className="relative bg-deep py-12 md:py-32">
       <div className="mx-auto max-w-[1500px] px-6 md:px-14">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-20">
-          {/* Left column — section label + intro + bullet list. Bullets sit
+          {/* Left column: section title + bullet list. Bullets sit
               in this column (instead of below, full-width) so the white
               space next to the right-hand image card is filled. */}
           <Reveal className="flex flex-col gap-8 lg:col-span-5">
-            <div className="flex flex-col gap-5">
-              <SectionLabel number="01" label="Key Capabilities" />
-              <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
-                Key capabilities include:
-              </p>
-            </div>
+            <SectionHeading line1="Key capabilities." />
             <ul className="flex flex-col gap-4">
               {items.map((item) => (
                 <li key={item} className="flex items-center gap-3 border-t border-border pt-5">
@@ -75,7 +70,7 @@ function CapabilitiesSection() {
           </Reveal>
 
           {/* Right column — image card. lg:pt-6 keeps it visually aligned
-              with the left section label baseline. */}
+              with the section title on the left. */}
           <div className="lg:col-span-7 lg:pt-6">
             <OverlayImageCard
               src="/images/rig-vertical-orange.jpg"
@@ -145,7 +140,7 @@ function RigsSection() {
     <section className="relative bg-white py-12 md:py-32">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-10 px-6 md:gap-14 md:px-14">
         <Reveal className="flex max-w-[820px] flex-col gap-5">
-          <SectionLabel number="02" label="Our Rigs" />
+          <SectionHeading line1="Our rigs." />
           <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
             Modern, multi-method drilling rigs, kept running by experienced
             crews and a disciplined preventative-maintenance program.
@@ -166,14 +161,12 @@ function RigsSection() {
               />
               <div className="border-b-2 border-amber pb-3">
                 <h3
-                  className="font-display font-black uppercase text-deep-navy"
-                  style={{ fontSize: "clamp(20px, 5vw, 24px)", letterSpacing: "-0.005em", lineHeight: "1.1" }}
+                  className="font-display text-display-sm font-bold uppercase text-deep-navy"
                 >
                   {rig.name}
                 </h3>
                 <p
-                  className="mt-1.5 font-display font-bold uppercase"
-                  style={{ fontSize: "12px", letterSpacing: "0.14em", color: "var(--color-amber-dim)" }}
+                  className="mt-1.5 font-display text-label font-bold uppercase text-muted"
                 >
                   {rig.meta}
                 </p>
@@ -222,7 +215,7 @@ function MaintenanceSection() {
         </div>
 
         <Reveal className="flex flex-col gap-8 md:col-span-7 md:order-1">
-          <SectionLabel number="04" label="Maintenance" />
+          <SectionHeading line1="Maintenance." />
           <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-fore)" }}>
             Our equipment is supported by experienced crews, robust logistics,
             and a strong maintenance culture.

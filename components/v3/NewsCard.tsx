@@ -32,17 +32,15 @@ export function NewsCard({ article }: { article: NewsArticle }) {
 
       <div className="flex flex-1 flex-col gap-3 p-6">
         <span
-          className="font-mono uppercase text-[var(--color-amber-dim)]"
-          style={{ fontSize: "11px", letterSpacing: "0.18em" }}
+          className="font-mono text-mono-xs uppercase text-muted"
         >
           {formatNewsDate(article.publishedAt)}
         </span>
-        <h3
-          className="font-display font-bold uppercase text-deep-navy"
-          style={{ fontSize: "clamp(18px, 3vw, 22px)", lineHeight: "1.15", letterSpacing: "-0.005em" }}
+        <h2
+          className="font-display text-display-sm font-bold uppercase text-deep-navy"
         >
           {article.title}
-        </h3>
+        </h2>
         <p
           className="font-sans text-muted"
           style={{ fontSize: "14px", lineHeight: "1.6" }}
@@ -50,12 +48,12 @@ export function NewsCard({ article }: { article: NewsArticle }) {
           {article.excerpt}
         </p>
         <span className="mt-auto inline-flex items-center gap-2 pt-2 font-display font-bold uppercase text-deep-navy" style={{ fontSize: "12px", letterSpacing: "0.18em" }}>
-          <span className="draw-underline draw-underline-base pb-[3px] transition-colors group-hover:text-amber">
+          <span className="draw-underline draw-underline-base pb-[3px]">
             Read
           </span>
           <svg
             width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden
-            className="text-amber transition-transform duration-200 group-hover:translate-x-1"
+            className="transition-transform duration-200 group-hover:translate-x-1"
           >
             <path d="M1 5h12m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

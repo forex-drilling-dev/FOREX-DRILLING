@@ -9,10 +9,8 @@ import { useRef } from "react";
  *
  * Each word sits inside an overflow-hidden span with the inner text
  * translated 110% down. When the section enters the viewport, the words
- * slide up to their resting position one after another. The amber
- * second-line lags behind the navy first line so the brand colour lands
- * as a deliberate beat. After all words have settled, a thin amber rule
- * draws underneath the second line as the final accent.
+ * slide up to their resting position one after another. After all words have
+ * settled, an amber rule draws underneath the second line as the final accent.
  *
  * The animation replays every time the section re-enters the viewport
  * so the editorial moment lands fresh on each scroll-back.
@@ -49,8 +47,7 @@ export function TaglineAnimated() {
   return (
     <div
       ref={ref}
-      className="text-center font-display font-extrabold uppercase leading-[1] text-balance text-deep-navy"
-      style={{ fontSize: "clamp(40px, 8vw, 88px)", letterSpacing: "-0.01em" }}
+      className="text-center font-display text-display-xl font-bold uppercase text-balance text-deep-navy"
     >
       <Line words={FIRST_LINE} inView={inView} startDelay={0} />
       <div className="relative inline-block">
@@ -58,11 +55,10 @@ export function TaglineAnimated() {
           words={SECOND_LINE}
           inView={inView}
           startDelay={FIRST_LINE.length * 0.1}
-          accent
         />
         <motion.span
           aria-hidden
-          className="absolute -bottom-3 left-0 right-0 block h-[3px] origin-left bg-amber"
+          className="absolute -bottom-4 left-0 right-0 block h-1.5 origin-left bg-amber"
           variants={ruleVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
@@ -77,12 +73,11 @@ interface LineProps {
   words: string[];
   inView: boolean;
   startDelay: number;
-  accent?: boolean;
 }
 
-function Line({ words, inView, startDelay, accent = false }: LineProps) {
+function Line({ words, inView, startDelay }: LineProps) {
   return (
-    <span className={`block ${accent ? "text-amber" : ""}`}>
+    <span className="block">
       {words.map((word, i) => (
         <span
           key={`${word}-${i}`}

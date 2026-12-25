@@ -19,19 +19,17 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  // Re-used eyebrow label style across the info dl — kept compact and
-  // amber-dim so the four facts read as data, not as four sub-sections.
-  const dtCls = "font-display font-bold uppercase";
-  const dtStyle = { fontSize: "10px", letterSpacing: "0.18em", color: "var(--color-amber-dim)" } as const;
+  // Compact, so the four facts read as data and not as four sub-sections.
+  const dtCls = "font-display text-label font-bold uppercase text-muted";
 
   return (
     <section className="relative overflow-hidden bg-white pt-[calc(var(--spacing-nav)+24px)] pb-16 md:pt-[calc(var(--spacing-nav)+48px)] md:pb-32">
       <BgGreyShape className="top-[80px] right-[-100px] hidden lg:block" />
 
-      <div className="relative mx-auto grid grid-cols-1 max-w-[1500px] gap-10 px-5 md:px-14 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-8">
+      <div className="relative mx-auto grid grid-cols-1 max-w-[1500px] gap-10 px-6 md:px-14 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8 xl:grid-cols-[6fr_7fr] xl:gap-x-20">
         {/* Intro, form, info. One column below lg, so the form comes before the
             addresses; on lg+ the info sits under the intro, left of the form. */}
-        <Reveal className="flex flex-col gap-5 md:gap-8 lg:col-span-5">
+        <Reveal className="flex flex-col gap-5 md:gap-8">
           <YellowBadge size="sm" className="self-start md:hidden">CONTACT</YellowBadge>
           <YellowBadge className="hidden self-start md:inline-flex">CONTACT</YellowBadge>
 
@@ -48,14 +46,14 @@ export default function ContactPage() {
           </p>
         </Reveal>
 
-        <Reveal className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1" delay={120}>
+        <Reveal className="lg:col-start-2 lg:row-span-2 lg:row-start-1" delay={120}>
           <ContactForm />
         </Reveal>
 
-        <Reveal className="lg:col-span-5 lg:row-start-2">
+        <Reveal className="lg:row-start-2">
           <dl className="mt-1 flex flex-col gap-5 border-t border-border pt-6 md:gap-6 md:pt-8">
             <div>
-              <dt className={dtCls} style={dtStyle}>Headquarters</dt>
+              <dt className={dtCls}>Headquarters</dt>
               <dd className="mt-1 font-sans text-deep-navy md:mt-2" style={{ fontSize: "15px", lineHeight: "1.65" }}>
                 1 North Bridge Road, #11-04<br />
                 High Street Centre<br />
@@ -63,7 +61,7 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className={dtCls} style={dtStyle}>Subsidiary</dt>
+              <dt className={dtCls}>Subsidiary</dt>
               <dd className="mt-1 font-sans text-deep-navy md:mt-2" style={{ fontSize: "15px", lineHeight: "1.65" }}>
                 Level 5, Avara Annex Building<br />
                 Brampton Street<br />
@@ -73,17 +71,17 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className={dtCls} style={dtStyle}>Scope</dt>
+              <dt className={dtCls}>Scope</dt>
               <dd className="mt-1 font-sans text-deep-navy md:mt-2" style={{ fontSize: "15px" }}>
                 Mining · Exploration · Civil · Groundwater · Geothermal
               </dd>
             </div>
             <div>
-              <dt className={dtCls} style={dtStyle}>Email</dt>
+              <dt className={dtCls}>Email</dt>
               <dd className="mt-1 md:mt-2">
                 <a
                   href="mailto:admin@forexdrilling.com"
-                  className="font-sans text-deep-navy transition-colors duration-200 hover:text-[var(--color-amber-dim)]"
+                  className="font-sans text-deep-navy underline decoration-amber decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-deep-navy"
                   style={{ fontSize: "15px" }}
                 >
                   admin@forexdrilling.com
@@ -94,21 +92,16 @@ export default function ContactPage() {
         </Reveal>
 
         {/* Operations map — full width below the form/info columns */}
-        <Reveal className="lg:col-span-12 lg:mt-12" delay={180}>
+        <Reveal className="lg:col-span-2 lg:mt-12" delay={180}>
           <div className="mt-4 flex flex-col gap-4 md:mt-8">
-            <p
-              className="font-display font-bold uppercase"
-              style={{ fontSize: "11px", letterSpacing: "0.18em", color: "var(--color-amber-dim)" }}
-            >
-              Where we operate
-            </p>
+            <SectionHeading line1="Where we operate." />
             <OperationsMapClient />
           </div>
         </Reveal>
 
         {/* Close the journey — /contact was a dead-end. Send the visitor
             back to the homepage so the next exploration starts naturally. */}
-        <Reveal className="lg:col-span-12 lg:mt-12" delay={240}>
+        <Reveal className="lg:col-span-2 lg:mt-12" delay={240}>
           <div className="mt-12 flex justify-center md:mt-16">
             <SectionLink href="/" label="Back to home" />
           </div>

@@ -35,13 +35,12 @@ export function CtaBanner({
       )}
     >
       <div className="mx-auto flex max-w-[1500px] flex-col gap-8 px-6 py-20 md:flex-row md:items-center md:justify-between md:gap-16 md:px-14 md:py-24">
-        <div className="flex max-w-[640px] flex-col gap-5">
+        <div className="flex max-w-[700px] flex-col gap-5">
           <h2
             className={cn(
-              "font-display font-black uppercase leading-[1.05]",
+              "text-balance font-display text-display-lg font-bold uppercase",
               isAmber ? "text-deep-navy" : "text-on-navy",
             )}
-            style={{ fontSize: "clamp(32px, 4vw, 48px)", letterSpacing: "0.5px" }}
           >
             {headline}
           </h2>

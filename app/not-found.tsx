@@ -10,18 +10,16 @@ export default function NotFound() {
       <div className="absolute top-[calc(var(--spacing-nav)+48px)] right-6 md:right-14">
         <Crosshair size={36} coords="LOCATION UNKNOWN · NO FIX" />
       </div>
-      <div className="mx-auto flex max-w-[1500px] flex-col gap-10 px-6 md:px-14">
+      <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-6 md:px-14">
         <p
-          className="font-display font-bold uppercase text-amber"
-          style={{ fontSize: "11px", letterSpacing: "0.18em" }}
+          className="font-display text-label font-bold uppercase text-muted"
         >
           404 · Not Found
         </p>
         <h1
-          className="font-display font-extrabold uppercase leading-[1.05] text-deep-navy text-balance"
-          style={{ fontSize: "clamp(40px, 5vw, 72px)", letterSpacing: "0.5px", maxWidth: "20ch" }}
+          className="max-w-[20ch] text-balance font-display text-display-lg font-bold uppercase text-deep-navy"
         >
-          This page <span className="text-amber">doesn&rsquo;t exist.</span>
+          This page doesn&rsquo;t exist.
         </h1>
         <p
           className="max-w-lg font-sans"

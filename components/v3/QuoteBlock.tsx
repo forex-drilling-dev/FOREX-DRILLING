@@ -1,61 +1,20 @@
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-
 type Props = {
-  /** Two-line quote — line 2 ocre */
   line1: string;
+  /** Second line, in amber */
   line2: string;
-  /** Body paragraph below */
-  children?: ReactNode;
-  /** "light" (default) for white/grey sections; "dark" for navy bandeaux */
-  variant?: "light" | "dark";
-  className?: string;
 };
 
-/**
- * Editorial pull quote — for HSE / safety statements / mission lines.
- * Big condensed display with line 2 in ocre. Surrounded by negative space.
- * `variant="dark"` flips the text to white for use on a navy bandeau.
- */
-export function QuoteBlock({
-  line1,
-  line2,
-  children,
-  variant = "light",
-  className,
-}: Props) {
-  const isDark = variant === "dark";
+/** Full-width navy band holding one statement, as large as a page title. */
+export function QuoteBlock({ line1, line2 }: Props) {
   return (
-    <blockquote className={cn("flex flex-col gap-8", className)}>
-      <p
-        className={cn(
-          "font-display font-black uppercase",
-          isDark ? "text-on-navy" : "text-deep-navy",
-        )}
-        style={{
-          fontSize: "clamp(28px, 4vw, 56px)",
-          lineHeight: "0.95",
-          letterSpacing: "-0.005em",
-        }}
-      >
-        &ldquo;{line1}
-        <br />
-        <span className="text-amber">{line2}&rdquo;</span>
-      </p>
-      {children && (
-        <div
-          className="font-sans max-w-[55ch]"
-          style={{
-            fontSize: "15px",
-            lineHeight: "1.7",
-            color: isDark
-              ? "var(--color-on-navy-muted)"
-              : "var(--color-muted)",
-          }}
-        >
-          {children}
-        </div>
-      )}
-    </blockquote>
+    <section className="bg-deep-navy py-20 md:py-32">
+      <blockquote className="mx-auto max-w-[1500px] px-6 md:px-14">
+        <p className="text-balance font-display text-display-lg font-bold uppercase text-on-navy">
+          &ldquo;{line1}
+          <br />
+          <span className="text-amber">{line2}&rdquo;</span>
+        </p>
+      </blockquote>
+    </section>
   );
 }

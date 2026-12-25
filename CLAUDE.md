@@ -43,8 +43,8 @@ Sources of truth, in this order: `app/globals.css` (tokens), `lib/fonts.ts` (fon
 | `bg-surface` | `#163767` | Primary navy: panels |
 | `bg-deep-navy` / `text-deep-navy` | `#11284E` | Footer and dark panels / primary text on light (`text-fore` is the same colour) |
 | `border-border` | `#E5E7EB` | Hairlines |
-| `text-amber` / `bg-amber` | `#E3AA00` | Single accent, CTAs |
-| `amber-dim` | `#B58800` | Amber hover, large amber text on white (3.24:1, see Accessibility) |
+| `text-amber` / `bg-amber` | `#E3AA00` | Single accent: fills, rules, CTAs. As text, on navy only |
+| `amber-dim` | `#B58800` | Amber button hover, state lines on white (3.24:1): active nav link, form fields |
 | `text-muted` | `#475467` | Secondary text on light |
 | `text-subtle` | `#98A2B3` | Decorative only: too light for text on white (WCAG AA) |
 | `text-on-navy` / `text-on-navy-muted` | `#FFFFFF` / `#CBD5E1` | Headings / body on navy |
@@ -56,10 +56,16 @@ Shadows: `shadow-card`, `shadow-deep`, `shadow-navy`, `shadow-bubble`, `shadow-i
 - `font-display` = Goldman 400/700: H1, H2, stats, uppercase labels
 - `font-sans` = Parkinsans 300/400/500: body. Heavier weights are not loaded, so no `font-semibold` or `font-bold` on it
 - `font-mono` = IBM Plex Mono 400/500: technical labels only
+- Type scale in `globals.css`, never a hand-written title size: `text-display-lg` page title, `text-display-md` section title, `text-display-sm` sub-title, `text-label` uppercase labels (`text-display-xl` is the homepage tagline). A new `--text-*` token must also be listed in `lib/utils.ts`, otherwise `cn()` drops it next to a text colour
+
+## Alignment
+
+- One left edge for the logo, content and footer: 1500px wide, 24px margins, 56px from `md` (`Container`, or `mx-auto max-w-[1500px] px-6 md:px-14`)
+- In the absolutely placed heroes, use `var(--edge)` for `left`, `right` and paddings
 
 ## Components
 
-- Build pages from `components/v3/` (`PageHero`, `SectionLabel`, `SectionHeading`, `SectionLink`, `PrimaryButton`...), imported from the `@/components/v3` barrel.
+- Build pages from `components/v3/` (`PageHero`, `SectionHeading`, `SectionLink`, `PrimaryButton`...), imported from the `@/components/v3` barrel.
 - Exception: import the map from `@/components/v3/OperationsMapClient`, never through the barrel. maplibre-gl weighs about 1 MB and would load on every page.
 - `components/ui/` is left over from V2: only `Container` is in use. `Blob` relies on a `.blob-morph` class that no longer exists.
 - Named exports everywhere; default export only for files Next.js requires it in (`page.tsx`, `layout.tsx`...).
@@ -86,7 +92,7 @@ Shadows: `shadow-card`, `shadow-deep`, `shadow-navy`, `shadow-bubble`, `shadow-i
 ## Accessibility
 
 - `SkipLink` stays the first element of the layout, and the amber `:focus-visible` ring in `globals.css` stays visible
-- WCAG AA contrast minimum. On white, `amber` (2.1:1) always fails, and `amber-dim` (3.24:1) only passes from 24px, or 19px bold. Use navy for smaller text. Several existing small labels break this rule, and code comments saying `amber-dim` passes AA are wrong for them
+- WCAG AA contrast minimum. On white, `amber` (2.1:1) always fails, and `amber-dim` (3.24:1) only passes from 24px, or 19px bold. On light backgrounds, all text is navy or `text-muted`
 
 ## Forbidden
 

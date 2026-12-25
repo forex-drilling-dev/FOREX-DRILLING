@@ -15,12 +15,12 @@ const components: PortableTextComponents = {
       </p>
     ),
     h2: ({ children }) => (
-      <h2 className="mt-10 font-display font-extrabold uppercase text-deep-navy" style={{ fontSize: "clamp(24px, 5vw, 34px)", lineHeight: "1.1", letterSpacing: "-0.005em" }}>
+      <h2 className="mt-10 font-display text-display-md font-bold uppercase text-deep-navy">
         {children}
       </h2>
     ),
     h3: ({ children }) => (
-      <h3 className="mt-8 font-display font-bold uppercase text-deep-navy" style={{ fontSize: "clamp(18px, 4vw, 24px)", lineHeight: "1.15" }}>
+      <h3 className="mt-8 font-display text-display-sm font-bold uppercase text-deep-navy">
         {children}
       </h3>
     ),
@@ -57,7 +57,7 @@ const components: PortableTextComponents = {
         <a
           href={url}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="font-medium text-deep-navy underline decoration-amber decoration-2 underline-offset-2 transition-colors hover:text-[var(--color-amber-dim)]"
+          className="font-medium text-deep-navy underline decoration-amber decoration-2 underline-offset-2 transition-colors hover:decoration-deep-navy"
         >
           {children}
         </a>
@@ -73,7 +73,7 @@ const components: PortableTextComponents = {
             <Image src={urlFor(value).url()} alt={value.alt || ""} fill sizes="(min-width:768px) 760px, 100vw" className="object-contain" />
           </div>
           {value.alt && (
-            <figcaption className="mt-2 font-mono uppercase text-subtle" style={{ fontSize: "10px", letterSpacing: "0.12em" }}>
+            <figcaption className="mt-2 font-mono text-mono-xs uppercase text-muted">
               {value.alt}
             </figcaption>
           )}

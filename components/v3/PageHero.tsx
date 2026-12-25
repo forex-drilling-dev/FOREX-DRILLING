@@ -117,21 +117,17 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
             className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-deep-navy/60 to-transparent"
           />
           {/* Yellow badge anchored to the bottom-left of the banner. */}
-          <div className="absolute bottom-3 left-4">
+          <div className="absolute bottom-3 left-6 md:left-14">
             <YellowBadge size="sm">{badge}</YellowBadge>
           </div>
         </div>
 
         {/* Navy panel — tight, scoped to content. No left margin, full
             bleed. Padding sized for thumb reach, not editorial breathing. */}
-        <div className="relative bg-deep-navy px-5 py-7 sm:px-6 sm:py-8">
+        <div className="relative bg-deep-navy px-6 py-7 sm:py-8 md:px-14">
           <p
             aria-hidden="true"
-            className="font-display font-extrabold uppercase leading-[1.05] text-on-navy"
-            style={{
-              fontSize: "clamp(22px, 6.4vw, 28px)",
-              letterSpacing: "0.3px",
-            }}
+            className="text-balance font-display text-display-lg font-bold uppercase text-on-navy"
           >
             {line1}
             {line2 && (
@@ -163,7 +159,7 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
 
         <div
           className="absolute top-[110px] z-[3]"
-          style={{ left: "clamp(40px, 4vw, 100px)" }}
+          style={{ left: "var(--edge)" }}
         >
           <YellowBadge>{badge}</YellowBadge>
         </div>
@@ -171,21 +167,17 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
         <NavyBlob
           className="absolute top-[140px] left-0 z-[2]"
           style={{
-            width: "clamp(560px, 46vw, 720px)",
-            paddingLeft: "clamp(40px, 4vw, 80px)",
-            paddingRight: "clamp(40px, 4vw, 60px)",
-            paddingTop: "100px",
+            // Fits the longest title, "Associated services.", at every width.
+            width: "calc(var(--edge) + clamp(606px, 248px + 35vw, 752px))",
+            paddingLeft: "var(--edge)",
+            paddingRight: "24px",
+            paddingTop: "84px",
             paddingBottom: "40px",
           }}
         >
           <p
             aria-hidden="true"
-            className="font-display font-extrabold uppercase leading-[1.05] text-on-navy"
-            style={{
-              fontSize: "clamp(32px, 2.6vw, 44px)",
-              letterSpacing: "0.5px",
-              marginBottom: line2 ? 0 : "28px",
-            }}
+            className="text-balance font-display text-display-lg font-bold uppercase text-on-navy"
           >
             {line1}
             {line2 && (
@@ -208,7 +200,7 @@ export function PageHero({ badge, line1, line2, body, photo }: Props) {
           // Explicit width: an absolutely-positioned box shrink-wraps, and
           // the ring's max-width:100% resolves against it — without this
           // the circle collapses to 0 (364 = size 320 + 2×22 ring offset).
-          style={{ right: "clamp(60px, 7vw, 200px)", width: "364px" }}
+          style={{ right: "var(--edge)", width: "clamp(280px, 26vw, 364px)" }}
         >
           {/* No `priority`: on phones this circle is display:none and its
               eager preload still downloaded, competing with the banner (the

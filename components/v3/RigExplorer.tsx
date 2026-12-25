@@ -239,26 +239,19 @@ export function RigExplorer() {
       ref={sectionRef}
       aria-labelledby="rig-3d-title"
       // --pin: the line chapters rest on, under the model or (lg) under the title.
-      className="relative bg-deep-navy [--stage:min(125vw,54svh)] [--title:calc(clamp(24px,7svh,72px)+168px)] [--pin:calc(var(--spacing-nav)+var(--stage))] lg:[--pin:calc(var(--spacing-nav)+var(--title))]"
+      className="relative bg-deep-navy [--stage:min(125vw,54svh)] [--title:calc(clamp(24px,7svh,72px)+132px)] [--pin:calc(var(--spacing-nav)+var(--stage))] lg:[--pin:calc(var(--spacing-nav)+var(--title))]"
     >
       <div className="mx-auto max-w-[1500px] px-6 pb-14 pt-14 md:px-14 lg:pb-0 lg:pt-0">
         {/* lg: stays above the chapters, which slide away under it. */}
         <div
           className={cn(
-            "flex flex-col gap-5 pb-8 lg:h-[var(--title)] lg:max-w-[340px] lg:pb-0 lg:pt-[clamp(24px,7svh,72px)]",
+            "pb-8 lg:h-[var(--title)] lg:max-w-[340px] lg:pb-0 lg:pt-[clamp(24px,7svh,72px)]",
             tour && "lg:sticky lg:top-nav lg:z-10 lg:bg-deep-navy",
           )}
         >
-          <p
-            className="font-display font-bold uppercase text-amber"
-            style={{ fontSize: "13px", letterSpacing: "0.18em" }}
-          >
-            03 <span className="text-white/40">&ndash;</span> Rig in 3D
-          </p>
           <h2
             id="rig-3d-title"
-            className="text-balance font-display font-bold uppercase leading-[0.98] text-on-navy"
-            style={{ fontSize: "clamp(24px, 7vw, 46px)", letterSpacing: "-0.005em" }}
+            className="text-balance font-display text-display-md font-bold uppercase text-on-navy"
           >
             The LX6,
             <br />

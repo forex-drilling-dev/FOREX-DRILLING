@@ -103,11 +103,11 @@ function HeroPoster() {
           and the service summary block below. */}
       <div
         className="absolute top-[160px] z-[3] flex flex-col items-end gap-1.5"
-        style={{ right: "clamp(40px, 5vw, 120px)" }}
+        style={{ right: "var(--edge)" }}
       >
         <span
-          className="font-mono uppercase text-deep-navy/55"
-          style={{ fontSize: "10px", letterSpacing: "0.22em" }}
+          className="font-mono uppercase text-muted"
+          style={{ fontSize: "11px", letterSpacing: "0.22em" }}
         >
           Singapore
         </span>
@@ -136,10 +136,11 @@ function HeroPoster() {
       <NavyBlob
         className="absolute top-[140px] left-0 h-[440px] z-[2]"
         style={{
-          width: "clamp(560px, 46vw, 720px)",
-          paddingLeft: "clamp(40px, 4vw, 80px)",
-          paddingRight: "clamp(40px, 4vw, 60px)",
-          paddingTop: "100px",
+          // Fits "Driven by Delivery." on one line at every width.
+          width: "calc(var(--edge) + clamp(548px, 226px + 31.5vw, 680px))",
+          paddingLeft: "var(--edge)",
+          paddingRight: "24px",
+          paddingTop: "84px",
           paddingBottom: "40px",
         }}
       >
@@ -148,8 +149,7 @@ function HeroPoster() {
             duplicate headings in the static DOM. */}
         <p
           aria-hidden="true"
-          className="font-display font-extrabold uppercase leading-[1.05] text-on-navy text-balance"
-          style={{ fontSize: "clamp(30px, 2.6vw, 44px)", letterSpacing: "-0.005em" }}
+          className="font-display text-display-lg font-bold uppercase text-on-navy text-balance"
         >
           Built on Drilling.
           <br />
@@ -191,7 +191,7 @@ function HeroPoster() {
           clear of the fixed nav (h:80) — top:110 leaves a 30px gap below it. */}
       <div
         className="absolute top-[110px] z-[3]"
-        style={{ left: "clamp(40px, 4vw, 80px)" }}
+        style={{ left: "var(--edge)" }}
       >
         <YellowBadge>FOREX</YellowBadge>
       </div>
@@ -200,7 +200,7 @@ function HeroPoster() {
           above the image card. Right-aligned with the image card edge. */}
       <div
         className="absolute top-[270px] z-[2] max-w-[300px] text-right"
-        style={{ right: "clamp(40px, 5vw, 120px)" }}
+        style={{ right: "var(--edge)" }}
       >
         <p
           className="font-display font-extrabold leading-[1.3] text-deep-navy"
@@ -227,8 +227,8 @@ function HeroPoster() {
       <div
         className="absolute bottom-[80px] z-[5]"
         style={{
-          right: "clamp(40px, 5vw, 120px)",
-          width: "clamp(440px, 46vw, 760px)",
+          right: "var(--edge)",
+          width: "clamp(440px, 44vw, 690px)",
           height: "clamp(320px, 36vh, 440px)",
         }}
       >
@@ -261,7 +261,7 @@ function HeroPoster() {
         // Explicit width: abspos boxes shrink-wrap, and the ring's
         // max-width:100% collapses to 0 inside one without it
         // (296 = size 260 + 2×18 ring offset).
-        style={{ left: "clamp(60px, 7vw, 160px)", width: "296px" }}
+        style={{ left: "var(--edge)", width: "296px" }}
       >
         {/* No `priority`: this photo sits at the bottom of the hero — its
             eager preload competed with the LCP hero image for bandwidth
@@ -294,18 +294,17 @@ function HeroStack() {
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-deep-navy/55 to-transparent"
         />
-        <div className="absolute bottom-3 left-4">
+        <div className="absolute bottom-3 left-6 md:left-14">
           <YellowBadge size="sm">FOREX</YellowBadge>
         </div>
       </div>
 
       {/* Navy panel — full-bleed, dense. No left margin, no oversized
-          padding. Title scales 22→28px, body tight. */}
-      <div className="relative bg-deep-navy px-5 py-7 sm:px-6 sm:py-8">
+          padding, body tight. */}
+      <div className="relative bg-deep-navy px-6 py-7 sm:py-8 md:px-14">
         <p
           aria-hidden="true"
-          className="font-display font-extrabold uppercase leading-[1.05] text-on-navy text-balance"
-          style={{ fontSize: "clamp(22px, 6.4vw, 28px)", letterSpacing: "0.3px" }}
+          className="font-display text-display-lg font-bold uppercase text-on-navy text-balance"
         >
           Built on Drilling.
           <br />

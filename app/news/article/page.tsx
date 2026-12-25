@@ -5,7 +5,7 @@ import Image from "next/image";
 import { fetchNewsBySlug, type NewsArticle } from "@/lib/news";
 import { formatNewsDate } from "@/lib/date";
 import { urlFor } from "@/lib/sanity/image";
-import { YellowBadge, SectionLink } from "@/components/v3";
+import { SectionHeading, SectionLink, YellowBadge } from "@/components/v3";
 import { NewsBody } from "@/components/v3/NewsBody";
 
 function slugFromPath(): string {
@@ -43,9 +43,9 @@ export default function NewsArticleShell() {
   if (state.status === "loading") {
     return (
       <div className="mx-auto max-w-[820px] px-6 pt-[calc(var(--spacing-nav)+56px)] md:px-14">
-        <div className="h-3 w-24 animate-pulse rounded bg-deep/10" />
-        <div className="mt-6 h-10 w-3/4 animate-pulse rounded bg-deep/10" />
-        <div className="mt-4 h-20 w-full animate-pulse rounded bg-deep/10" />
+        <div className="h-3 w-24 animate-pulse rounded bg-deep-navy/15" />
+        <div className="mt-6 h-10 w-3/4 animate-pulse rounded bg-deep-navy/15" />
+        <div className="mt-4 h-20 w-full animate-pulse rounded bg-deep-navy/15" />
       </div>
     );
   }
@@ -53,12 +53,7 @@ export default function NewsArticleShell() {
   if (state.status === "notfound" || !state.article) {
     return (
       <div className="mx-auto max-w-[760px] px-6 py-24 md:px-14">
-        <p
-          className="font-display font-extrabold uppercase text-deep-navy"
-          style={{ fontSize: "clamp(22px, 5vw, 32px)" }}
-        >
-          Article not found.
-        </p>
+        <SectionHeading as="h1" line1="Article not found." />
         <div className="mt-8">
           <SectionLink href="/news" label="All news" prefix="Back to" />
         </div>
@@ -74,14 +69,12 @@ export default function NewsArticleShell() {
       <header className="mx-auto max-w-[820px] px-6 pt-[calc(var(--spacing-nav)+32px)] md:px-14 md:pt-[calc(var(--spacing-nav)+56px)]">
         <YellowBadge size="sm">NEWS</YellowBadge>
         <p
-          className="mt-6 font-mono uppercase text-[var(--color-amber-dim)]"
-          style={{ fontSize: "11px", letterSpacing: "0.18em" }}
+          className="mt-6 font-mono text-mono-xs uppercase text-muted"
         >
           {formatNewsDate(article.publishedAt)}
         </p>
         <h1
-          className="mt-3 font-display font-extrabold uppercase text-deep-navy text-balance"
-          style={{ fontSize: "clamp(30px, 6vw, 56px)", lineHeight: "1.04", letterSpacing: "-0.005em" }}
+          className="mt-3 text-balance font-display text-display-lg font-bold uppercase text-deep-navy"
         >
           {article.title}
         </h1>

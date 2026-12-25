@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   PageHero,
-  SectionLabel,
   SectionHeading,
   DrillBitPin,
   Reveal,
@@ -51,8 +50,10 @@ function QmSection() {
             Mirrors the services/page.tsx pattern that fixed the empty
             left-column gap of the original side-by-side layout. */}
         <Reveal className="flex max-w-[820px] flex-col gap-5">
-          <SectionLabel number="01" label="Quality Management" />
-          <SectionHeading line1="Our approach" line2="includes." />
+          <SectionHeading line1="Quality management." />
+          <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
+            Our approach includes:
+          </p>
         </Reveal>
 
         {/* Items list — 2 cols on md+, 1 col on mobile.
@@ -97,7 +98,7 @@ function DigitalSection() {
     <section className="relative bg-white py-12 md:py-32">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-14 px-6 md:px-14">
         <Reveal className="flex flex-col gap-5 max-w-[820px]">
-          <SectionLabel number="02" label="Digital Systems" />
+          <SectionHeading line1="Digital systems." />
           <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
             We also leverage digital data capture and monitoring systems,
             including platforms such as Krux and Measurement While Drilling
@@ -108,13 +109,13 @@ function DigitalSection() {
           </p>
         </Reveal>
         <div className="grid gap-10 md:grid-cols-2 md:gap-16">
-          <div className="border-l-4 border-[var(--color-amber-dim)] pl-8">
-            <p className="font-display font-bold uppercase" style={{ fontSize: "11px", letterSpacing: "0.18em", color: "var(--color-amber-dim)" }}>Digital Platform</p>
+          <div className="border-t-2 border-amber pt-6">
+            <p className="font-display text-label font-bold uppercase text-muted">Digital Platform</p>
             <a
               href="https://www.kruxanalytics.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-block transition-opacity hover:opacity-80"
+              className="mt-3 inline-block align-top transition-opacity hover:opacity-80"
               aria-label="Krux Analytics — opens in new tab"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -132,9 +133,10 @@ function DigitalSection() {
               captured accurately and consistently throughout the project.
             </p>
           </div>
-          <div className="border-l-4 border-[var(--color-amber-dim)] pl-8">
-            <p className="font-display font-bold uppercase" style={{ fontSize: "11px", letterSpacing: "0.18em", color: "var(--color-amber-dim)" }}>Downhole Telemetry</p>
-            <h3 className="mt-3 font-display font-black uppercase text-deep-navy" style={{ fontSize: "36px", letterSpacing: "-0.005em", lineHeight: "1" }}>MWD</h3>
+          <div className="border-t-2 border-amber pt-6">
+            <p className="font-display text-label font-bold uppercase text-muted">Downhole Telemetry</p>
+            {/* As tall as the Krux logo, so both paragraphs start level. */}
+            <h3 className="mt-3 flex h-12 items-center font-display text-display-md font-bold uppercase text-deep-navy md:h-14">MWD</h3>
             <p className="mt-5 font-sans" style={{ fontSize: "15px", lineHeight: "1.7", color: "var(--color-muted)" }}>
               We also utilise Measurement While Drilling (MWD) systems to
               collect downhole parameters during drilling operations. When

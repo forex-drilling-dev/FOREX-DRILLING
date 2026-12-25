@@ -43,7 +43,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 // PHP script that ships in public/ (contact.php), not a Next.js API route.
 const CONTACT_ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "/contact.php";
 
-/** Navy text and a "!" mark, so an error never reads as one more amber label. */
+/** Navy text and a "!" mark, so an error never reads as one more field label. */
 function FieldError({ id, children }: { id?: string; children: ReactNode }) {
   return (
     <span
@@ -99,17 +99,15 @@ export function ContactForm() {
     return (
       <div className="bg-deep-navy p-10 text-on-navy" style={{ borderLeft: "4px solid var(--color-amber)" }}>
         <p
-          className="font-display font-bold uppercase text-amber"
-          style={{ fontSize: "11px", letterSpacing: "0.18em" }}
+          className="font-display text-label font-bold uppercase text-amber"
         >
           Message received
         </p>
-        <h3
-          className="mt-4 font-display font-black uppercase"
-          style={{ fontSize: "36px", letterSpacing: "0.5px" }}
+        <h2
+          className="mt-4 font-display text-display-md font-bold uppercase"
         >
           Thank you.
-        </h3>
+        </h2>
         <p
           className="mt-4 font-display text-on-navy-muted"
           style={{ fontSize: "15px", lineHeight: "1.7" }}
@@ -125,9 +123,7 @@ export function ContactForm() {
   // size kept on md+ where the auto-zoom doesn't apply.
   const inputCls =
     "w-full border-b border-deep-navy/20 bg-transparent px-0 py-3.5 font-display text-base text-deep-navy outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-[var(--color-amber-dim)] focus:[box-shadow:0_10px_18px_-12px_color-mix(in_srgb,var(--color-amber)_50%,transparent)] aria-invalid:border-[var(--color-amber-dim)] aria-invalid:shadow-[inset_0_-1px_0_var(--color-amber-dim)] md:text-[15px]";
-  // amber-dim (#B58800) — passes WCAG AA on the white form bg.
-  const labelCls =
-    "font-display font-bold uppercase text-[var(--color-amber-dim)]";
+  const labelCls = "font-display text-label font-bold uppercase text-deep-navy";
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-8" noValidate>
@@ -143,7 +139,7 @@ export function ContactForm() {
       />
       <div className="grid gap-8 md:grid-cols-2">
         <label className="flex flex-col gap-2">
-          <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+          <span className={labelCls}>
             Name *
           </span>
           <input
@@ -161,7 +157,7 @@ export function ContactForm() {
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+          <span className={labelCls}>
             Email *
           </span>
           <input
@@ -180,7 +176,7 @@ export function ContactForm() {
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+          <span className={labelCls}>
             Company *
           </span>
           <input
@@ -198,7 +194,7 @@ export function ContactForm() {
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+          <span className={labelCls}>
             Role
           </span>
           <input
@@ -211,7 +207,7 @@ export function ContactForm() {
         </label>
 
         <label className="flex flex-col gap-2 md:col-span-2">
-          <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+          <span className={labelCls}>
             Country *
           </span>
           {/* Country combobox — type to filter, flag suggestions below.
@@ -305,7 +301,7 @@ export function ContactForm() {
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+        <span className={labelCls}>
           Scope of Work
         </span>
         <span className="relative block">
@@ -331,7 +327,7 @@ export function ContactForm() {
       </label>
 
       <label className="flex flex-col gap-2">
-        <span className={labelCls} style={{ fontSize: "11px", letterSpacing: "0.18em" }}>
+        <span className={labelCls}>
           Project Description *
         </span>
         <textarea

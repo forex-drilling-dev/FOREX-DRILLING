@@ -18,16 +18,14 @@ interface Props {
  * navigation flowing without dropping a heavy CTA banner everywhere.
  *
  * Brand styling: navy uppercase display font, amber 2px underline with
- * a 6px offset, hover deepens both text and underline to amber and the
- * arrow nudges right. Focus-visible amber outline for a11y.
+ * a 6px offset; on hover the underline draws in and the arrow nudges right. Focus-visible amber outline for a11y.
  */
 export function SectionLink({ href, label, className, prefix }: Props) {
   return (
     <div className={cn("flex flex-col items-center gap-2", className)}>
       {prefix && (
         <span
-          className="font-display font-bold uppercase text-muted"
-          style={{ fontSize: "10px", letterSpacing: "0.22em" }}
+          className="font-display text-label font-bold uppercase text-muted"
         >
           {prefix}
         </span>
@@ -38,7 +36,6 @@ export function SectionLink({ href, label, className, prefix }: Props) {
         // keeping the visual line-height tight via leading-none.
         className={cn(
           "group inline-flex min-h-11 items-center gap-2 px-1 py-3 font-display font-bold uppercase leading-none text-deep-navy",
-          "transition-colors duration-200 hover:text-amber",
           "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber",
         )}
         style={{ fontSize: "13px", letterSpacing: "0.18em" }}

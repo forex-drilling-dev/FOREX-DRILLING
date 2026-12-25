@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import {
   PageHero,
-  SectionLabel,
-  Reveal,
   NewsList,
   SectionLink,
 } from "@/components/v3";
@@ -34,11 +32,7 @@ export default function NewsPage() {
       />
 
       <section className="relative bg-white py-12 md:py-32">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-10 px-6 md:gap-14 md:px-14">
-          <Reveal className="flex max-w-[820px] flex-col gap-5">
-            <SectionLabel number="01" label="Latest" />
-          </Reveal>
-
+        <div className="mx-auto max-w-[1500px] px-6 md:px-14">
           <NewsList />
         </div>
       </section>

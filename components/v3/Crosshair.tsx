@@ -34,8 +34,7 @@ export function Crosshair({ className, size = 30, coords }: Props) {
       </svg>
       {coords && (
         <span
-          className="font-mono uppercase text-deep-navy/50"
-          style={{ fontSize: "10px", letterSpacing: "0.12em", marginTop: "2px" }}
+          className="mt-0.5 font-mono text-mono-xs uppercase text-muted"
         >
           {coords}
         </span>

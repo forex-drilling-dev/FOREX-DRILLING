@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { NewsCard } from "./NewsCard";
 import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
 import { fetchNewsList, type NewsArticle } from "@/lib/news";
 
 /**
@@ -16,11 +17,11 @@ function Skeleton() {
     <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3" aria-hidden>
       {[0, 1, 2].map((i) => (
         <li key={i} className="overflow-hidden rounded-xl border border-border bg-white shadow-card">
-          <div className="aspect-[16/10] w-full animate-pulse bg-deep/10" />
+          <div className="aspect-[16/10] w-full animate-pulse bg-deep-navy/15" />
           <div className="flex flex-col gap-3 p-6">
-            <div className="h-3 w-20 animate-pulse rounded bg-deep/10" />
-            <div className="h-5 w-3/4 animate-pulse rounded bg-deep/10" />
-            <div className="h-12 w-full animate-pulse rounded bg-deep/10" />
+            <div className="h-3 w-20 animate-pulse rounded bg-deep-navy/15" />
+            <div className="h-5 w-3/4 animate-pulse rounded bg-deep-navy/15" />
+            <div className="h-12 w-full animate-pulse rounded bg-deep-navy/15" />
           </div>
         </li>
       ))}
@@ -31,12 +32,7 @@ function Skeleton() {
 function EmptyState() {
   return (
     <Reveal className="flex max-w-[640px] flex-col gap-4">
-      <p
-        className="font-display font-extrabold uppercase text-deep-navy"
-        style={{ fontSize: "clamp(22px, 5vw, 32px)", lineHeight: "1.1" }}
-      >
-        Nothing to report yet.
-      </p>
+      <SectionHeading line1="Nothing to report yet." />
       <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
         Updates on our projects, fleet and operations will appear here. In the
         meantime, reach out to discuss your program.

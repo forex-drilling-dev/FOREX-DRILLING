@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {
   PageHero,
-  SectionLabel,
+  SectionHeading,
   QuoteBlock,
   ProtocolGrid,
   Reveal,
@@ -46,24 +46,12 @@ function HseHero() {
   );
 }
 
-function QuoteSection() {
-  return (
-    <section className="relative bg-deep py-12 md:py-32">
-      <div className="mx-auto max-w-[1500px] px-6 md:px-14">
-        <QuoteBlock line1="Safety is at the" line2="core of our operations.">
-          All personnel are trained, certified, and competent for their roles.
-        </QuoteBlock>
-      </div>
-    </section>
-  );
-}
-
 function ProtocolsSection() {
   return (
     <section className="relative bg-white py-12 md:py-32">
       <div className="mx-auto flex max-w-[1500px] flex-col gap-14 px-6 md:px-14">
         <Reveal className="flex flex-col gap-5 max-w-[700px]">
-          <SectionLabel number="01" label="Protocols" />
+          <SectionHeading line1="Protocols." />
           <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-muted)" }}>
             All activities are conducted under structured safety management
             systems including:
@@ -80,7 +68,7 @@ function CommitmentSection() {
     <section className="relative bg-deep py-12 md:py-32">
       <div className="mx-auto grid grid-cols-1 max-w-[1500px] gap-12 px-6 md:grid-cols-12 md:gap-10 md:px-14 lg:gap-16">
         <Reveal className="flex flex-col gap-5 md:col-span-5">
-          <SectionLabel number="02" label="Commitment" />
+          <SectionHeading line1="Commitment." />
         </Reveal>
         <div className="flex flex-col gap-6 md:col-span-7">
           <p className="font-sans" style={{ fontSize: "clamp(14px, 4vw, 16px)", lineHeight: "1.7", color: "var(--color-fore)" }}>
@@ -116,8 +104,8 @@ export default function HsePage() {
   return (
     <>
       <HseHero />
-      <QuoteSection />
       <ProtocolsSection />
+      <QuoteBlock line1="Safety is at the" line2="core of our operations." />
       <CommitmentSection />
       <NextPageStrip />
     </>
